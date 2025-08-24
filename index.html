@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CVHunt — Créez, partagez et chassez des CV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">🧭 CVHunt</a>
+      <nav class="nav">
+        <a href="#home">Accueil</a>
+        <a href="#auth">Connexion</a>
+        <a href="#cv">Mon CV</a>
+        <a href="#search">Rechercher</a>
+        <button id="logoutBtn" class="btn btn-ghost small" style="display:none">Se déconnecter</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME / PRICING -->
+    <section id="home" class="card section">
+      <h1>Bienvenue sur <span class="accent">CVHunt</span></h1>
+      <p class="lead">
+        Créez un CV, personnalisez-le, et laissez les recruteurs vous trouver. Inscription/connexion simulées pour cette première version.
+      </p>
+      <div class="grid-3">
+        <div class="price-card card">
+          <h3>Gratuit</h3>
+          <p>CV simple. Vous voyez uniquement votre propre CV.</p>
+          <ul>
+            <li>Éditeur de CV basique</li>
+            <li>Aperçu & partage local</li>
+          </ul>
+          <a href="#auth" class="btn">Commencer</a>
+        </div>
+        <div class="price-card card highlight">
+          <h3>Premium</h3>
+          <div class="price">4,99 € / mois</div>
+          <p>Modèles & thèmes, stats de vues, qui a consulté.</p>
+          <ul>
+            <li>Modèles + typographies & couleurs</li>
+            <li>Statistiques de vues simulées</li>
+            <li>Liste des visiteurs</li>
+          </ul>
+          <a href="#auth" class="btn">Passer Premium</a>
+        </div>
+        <div class="price-card card">
+          <h3>Pro</h3>
+          <div class="price">6,99 € / mois</div>
+          <p>Pour recruteurs : recherche et accès aux CV.</p>
+          <ul>
+            <li>Moteur de recherche (données fictives)</li>
+            <li>Accès aux CV publics</li>
+          </ul>
+          <a href="#auth" class="btn">Devenir Pro</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section id="auth" class="card section">
+      <h2>Inscription / Connexion (simulation)</h2>
+      <div class="auth-grid">
+        <form id="signupForm" class="panel" onsubmit="signup(event)">
+          <h3>Inscription</h3>
+          <label>
+            Email
+            <input type="email" id="signupEmail" required placeholder="vous@exemple.com" />
+          </label>
+          <label>
+            Mot de passe
+            <input type="password" id="signupPassword" required minlength="4" placeholder="••••" />
+          </label>
+          <fieldset class="roles">
+            <legend>Choisissez votre niveau</legend>
+            <label><input type="radio" name="role" value="free" checked /> Gratuit</label>
+            <label><input type="radio" name="role" value="premium" /> Premium (4,99 €/mois)</label>
+            <label><input type="radio" name="role" value="pro" /> Pro (6,99 €/mois)</label>
+          </fieldset>
+          <button class="btn" type="submit">Créer un compte</button>
+          <p class="hint">Aucune donnée n'est envoyée. Tout est simulé dans votre navigateur.</p>
+        </form>
+
+        <form id="loginForm" class="panel" onsubmit="login(event)">
+          <h3>Connexion</h3>
+          <label>
+            Email
+            <input type="email" id="loginEmail" required placeholder="vous@exemple.com" />
+          </label>
+          <label>
+            Mot de passe
+            <input type="password" id="loginPassword" required minlength="4" placeholder="••••" />
+          </label>
+          <button class="btn" type="submit">Se connecter</button>
+          <p class="hint">Simulation : si vous vous inscrivez, vous pourrez vous reconnecter.</p>
+        </form>
+      </div>
+      <div id="authMessage" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- CV EDITOR / PREVIEW -->
+    <section id="cv" class="card section">
+      <h2>Mon CV</h2>
+      <p class="hint">Les fonctionnalités Premium se débloquent automatiquement si votre compte est Premium.</p>
+      <div class="cv-grid">
+        <form id="cvForm" class="panel" onsubmit="saveCV(event)">
+          <h3>Éditeur de CV</h3>
+          <label>Nom complet
+            <input id="cvName" required placeholder="Prénom Nom" />
+          </label>
+          <label>Titre / Poste souhaité
+            <input id="cvTitle" required placeholder="Développeur front-end" />
+          </label>
+          <label>Résumé
+            <textarea id="cvSummary" rows="4" placeholder="Quelques lignes sur votre profil..."></textarea>
+          </label>
+          <label>Compétences (séparées par des virgules)
+            <input id="cvSkills" placeholder="JavaScript, React, UX" />
+          </label>
+          <label>Expériences (séparées par des points-virgules)
+            <textarea id="cvExperience" rows="4" placeholder="Entreprise A — Poste — 2022-2024; Entreprise B — ..."></textarea>
+          </label>
+
+          <div id="premiumOptions" class="premium-only" hidden>
+            <h4>Options Premium</h4>
+            <label>Thème
+              <select id="cvTheme">
+                <option value="light">Clair</option>
+                <option value="elegant">Élégant</option>
+                <option value="contrast">Contraste</option>
+              </select>
+            </label>
+            <label>Typographie
+              <select id="cvFont">
+                <option value="system-ui">Système</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Courier New', monospace">Courier New</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="btn" type="submit">Sauvegarder mon CV</button>
+        </form>
+
+        <div class="panel">
+          <h3>Aperçu</h3>
+          <div id="cvPreview" class="cv-preview"></div>
+          <div id="analytics" class="analytics premium-only" hidden>
+            <div class="stats">
+              <div class="stat"><span id="viewCount">0</span><small>vues</small></div>
+              <div class="stat"><span id="viewerCount">0</span><small>visiteurs</small></div>
+            </div>
+            <button class="btn small" onclick="simulateView()">Simuler une vue</button>
+            <details>
+              <summary>Qui a consulté ?</summary>
+              <ul id="viewerList"></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH (PRO) -->
+    <section id="search" class="card section">
+      <h2>Recherche de CV (Pro)</h2>
+      <p class="hint">Réservé aux comptes Pro. Données fictives pour la démonstration.</p>
+      <div id="proGate" class="panel">
+        <p><strong>Fonction réservée aux recruteurs Pro.</strong> <a href="#auth">Connectez-vous</a> avec un compte Pro.</p>
+      </div>
+      <div id="proSearch" class="panel" hidden>
+        <label>Rechercher
+          <input id="searchInput" placeholder="mot-clé (ex: React, Python, UX)" oninput="renderSearch()" />
+        </label>
+        <div id="searchResults" class="results"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> CVHunt — Prototype sans base de données. Prochaines étapes : paiements, comptes, et base de données réelle.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
